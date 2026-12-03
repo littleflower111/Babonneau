@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.LanguageCode }}">
+  <head>
+    {{ partial "headers.html" . }}
+    {{ partial "custom_headers.html" . }}
+    <style>
+      .restaurant-hero { padding: 48px 0 30px; }
+      .restaurant-hero h1 { margin: 0 0 12px; color: #173b43; font-size: clamp(34px, 5vw, 54px); font-weight: 800; }
+      .restaurant-intro { color: #607078; font-size: 18px; line-height: 1.8; }
+      .restaurant-photo { width: 100%; max-height: 520px; object-fit: cover; border-radius: 12px; box-shadow: 0 16px 40px rgba(20,50,60,.18); }
+      .restaurant-panel { margin: 28px 0; padding: 24px; border-radius: 12px; background: #f5f8f6; }
+      .restaurant-panel h2 { margin-top: 0; color: #176b70; font-size: 23px; font-weight: 700; }
+      .restaurant-menu { padding-left: 20px; }
+      .restaurant-menu li { padding: 5px 0; color: #52636a; }
+      .restaurant-contact p { margin: 7px 0; }
+      .restaurant-content { color: #52636a; font-size: 16px; line-height: 1.85; }
+      .restaurant-content h2, .restaurant-content h3 { margin-top: 32px; color: #176b70; }
+      @media (max-width: 767px) { .restaurant-photo { margin-top: 20px; } }
+    </style>
+  </head>
+  <body>
+    <div id="all">
+      {{ partial "top.html" . }}
+      {{ partial "nav.html" . }}
+      {{ partial "breadcrumbs.html" . }}
+
+      <main id="content" class="container">
+        <div class="row restaurant-hero">
+          <div class="col-md-7">
+            <h1>{{ .Title }}</h1>
+            {{ with .Params.description }}<p class="restaurant-intro">{{ . | markdownify }}</p>{{ end }}
+            <div class="restaurant-content">{{ .Content }}</div>
+          </div>
+          <div class="col-md-5">
+            {{ with .Params.restaurant_image }}
+              <img class="restaurant-photo" src="{{ . | relURL }}" alt="{{ $.Params.restaurant_image_alt | default $.Title }}">
+            {{ else with .Params.banner }}
+              <img class="restaurant-photo" src="{{ . | relURL }}" alt="{{ $.Title }}">
+            {{ end }}
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-5">
+            <section class="restaurant-panel restaurant-contact">
+              <h2>Visit or contact</h2>
+              {{ with .Params.address }}<p><strong>Address:</strong> {{ . }}</p>{{ end }}
+              {{ with .Params.phone }}<p><strong>Phone:</strong> <a href="tel:{{ . }}">{{ . }}</a></p>{{ end }}
+              {{ with .Params.email }}<p><strong>Email:</strong> <a href="mailto:{{ . }}">{{ . }}</a></p>{{ end }}
+              {{ with .Params.hours }}<p><strong>Hours:</strong> {{ . }}</p>{{ end }}
+              {{ with .Params.website }}<p><a class="btn btn-template-main" href="{{ . }}" target="_blank" rel="noopener">Visit website</a></p>{{ end }}
+            </section>
+          </div>
+          <div class="col-md-7">
+            {{ with .Params.menu }}
+              <section class="restaurant-panel">
+                <h2>{{ $.Params.menu_title | default "Menu highlights" }}</h2>
+                <ul class="restaurant-menu">
+                  {{ range . }}<li>{{ . | markdownify }}</li>{{ end }}
+                </ul>
+              </section>
+            {{ end }}
+          </div>
+        </div>
+      </main>
+      {{ partial "map.html" . }}
+      {{ partial "footer.html" . }}
+    </div>
+    {{ partial "scripts.html" . }}
+  </body>
+</html>

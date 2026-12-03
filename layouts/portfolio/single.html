@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.LanguageCode }}">
+  <head>
+    {{ partial "headers.html" . }}
+    {{ partial "custom_headers.html" . }}
+  </head>
+  <body>
+    <div id="all">
+      {{ partial "top.html" . }}
+      {{ partial "nav.html" . }}
+      {{ partial "breadcrumbs.html" . }}
+
+      <main id="content" class="portfolio-showcase">
+        <div class="container">
+          <div class="row">
+            <div class="col-md-8">
+              {{ with .Params.image }}
+                <img src="{{ . | relURL }}" class="img-responsive" alt="{{ $.Title }}" />
+              {{ else with .Params.thumbnail }}
+                <img src="{{ . | relURL }}" class="img-responsive" alt="{{ $.Title }}" />
+              {{ end }}
+            </div>
+            <div class="col-md-4">
+              <h1>{{ .Title }}</h1>
+              {{ with .Params.description }}<p class="lead">{{ . | markdownify }}</p>{{ end }}
+
+              <dl class="dl-horizontal">
+                {{ with .Params.client }}<dt>Client</dt><dd>{{ . }}</dd>{{ end }}
+                {{ with .Params.service }}<dt>Service</dt><dd>{{ . }}</dd>{{ end }}
+              </dl>
+
+              {{ with .Params.website }}
+                {{ if ne . "#" }}
+                  <p class="buttons"><a href="{{ . }}" class="btn btn-template-main" target="_blank" rel="noopener">Visit website</a></p>
+                {{ end }}
+              {{ end }}
+            </div>
+          </div>
+
+          {{ with .Content }}
+            <div class="row">
+              <div class="col-md-10 col-md-offset-1">
+                <hr>
+                <div class="portfolio-description">{{ . }}</div>
+              </div>
+            </div>
+          {{ end }}
+        </div>
+      </main>
+
+      {{ partial "footer.html" . }}
+    </div>
+    {{ partial "scripts.html" . }}
+  </body>
+</html>

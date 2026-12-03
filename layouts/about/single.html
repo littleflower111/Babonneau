@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.LanguageCode }}">
+  <head>
+    {{ partial "headers.html" . }}
+    {{ partial "custom_headers.html" . }}
+    <style>
+      body {
+  overflow-x: hidden;
+}
+
+.about-hero { 
+  position: relative; 
+  width: 100vw;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  box-sizing: border-box;
+  overflow: hidden; 
+  padding: 30px 20px 30px; 
+  margin-top: -40px; 
+  margin-bottom: 10px; 
+  color: #fff; 
+  background: linear-gradient(305deg, #102d3b 0%, #176b70 55%, #77a66a 100%); 
+}
+
+.about-hero:before, .about-hero:after { 
+  content: ""; 
+  position: absolute; 
+  border: 1px solid rgba(255,255,255,.18); 
+  border-radius: 50%; 
+}
+
+.about-hero:before { width: 480px; height: 80px; right: -90px; top: -250px; }
+.about-hero:after { width: 330px; height: 330px; right: 10%; bottom: -250px; }
+
+.about-hero .container { 
+  max-width: 1140px;
+  margin: 0 auto;
+  position: relative; 
+  z-index: 1; 
+}
+
+.about-body { padding-bottom: 70px; }
+.about-body .about-copy { max-width: 850px; margin: 0 auto; }
+.about-body h2 { margin: 42px 0 18px; color: #164650; font-size: 30px; font-weight: 700; }
+.about-body h3 { margin-top: 32px; color: #176b70; font-size: 21px; font-weight: 700; }
+.about-body p, .about-body li { color: #52636a; font-size: 17px; line-height: 1.85; }
+.about-body ul { padding-left: 22px; }
+.about-body li { padding: 4px 0; }
+.about-body strong { color: #164650; }
+.about-body blockquote { margin: 34px 0; padding: 18px 26px; border-left: 4px solid #8ebc6b; border-radius: 0 8px 8px 0; background: #f2f7f1; color: #31545a; font-size: 19px; }
+
+@media (max-width: 767px) { 
+  .about-hero { padding: 10px 20px 10px; margin-bottom: 10px; } 
+  .about-hero p { font-size: 16px; } 
+  .about-body h2 { font-size: 26px; } 
+}
+    </style>
+  </head>
+  <body>
+    <div id="all">
+      {{ partial "top.html" . }}
+      {{ partial "nav.html" . }}
+      <section class="about-hero">
+        <div class="container">
+          <span class="eyebrow">{{ .Site.Title }} · About us</span>
+          <h1 style="color:#fff">{{ .Title }}</h1>
+          {{ with .Description }}<p>{{ . }}</p>{{ end }}
+        </div>
+      </section>
+      <main id="content" class="about-body">
+        <div class="about-image-container">
+            <!-- <img src="{{ "img/main-slider1.jpg" | relURL }}" alt="關於我們圖片" style="max-width: 100%; height: auto; border-radius: 8px;"> -->
+            <img src="{{ .Params.image | default "img/main-slider1.jpg" | relURL }}"
+     alt="{{ .Title }}"
+     style="max-width: 100%; height: auto; border-radius: 8px;">
+        </div>
+        <div class="container">
+          <article class="about-copy">{{ .Content }}</article>
+        </div>
+      </main>
+      {{ partial "footer.html" . }}
+    </div>
+    {{ partial "scripts.html" . }}
+  </body>
+</html>

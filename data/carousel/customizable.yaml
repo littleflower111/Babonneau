@@ -1,0 +1,9 @@
+weight: 4
+title: "Discover and explore the wild"
+description: >
+  <ul class="list-style-none">
+    <li>guided ATV tours for visitors & locals.</li>
+    <li>gear up and ride through Babonneau.</li>
+  </ul>
+image: "img/carousel/atv.png"
+href: "https://devcows.github.io/hugo-universal-theme/"

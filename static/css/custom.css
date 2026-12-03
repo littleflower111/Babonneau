@@ -1,0 +1,117 @@
+/* your styles go here */
+/* Example site test */
+
+.box-image-text .image {
+    min-height: 190px;
+    max-height: 190px;
+}
+
+.box-image-text .image img {
+    max-height: 190px;
+    margin: auto;
+}
+
+.box-simple {
+    min-height: 230px;
+}
+
+.testimonials .item .testimonial .name-picture {
+  float: left;
+  width: 80%;
+  text-align: right;
+}
+.testimonials .item .testimonial .name-picture h5 {
+  font-size: 13.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.testimonials .item .testimonial .name-picture p {
+  color: #999999;
+  margin: 0;
+  font-size: 12px;
+}
+.testimonials .item .testimonial .name-picture img {
+  float: left;
+  width: 60px;
+  border-radius: 30px;
+  margin-left: 10px;
+}
+
+
+/* Add breathing room below testimonial signatures. */
+.testimonials .item .testimonial > .bottom {
+    bottom: 10px;
+}
+
+.text-lowercase {
+  text-transform: lowercase;
+  letter-spacing: 0.08em;
+}
+
+/* 1. 導覽列整體高度 */
+.navbar {
+  position: relative;
+  min-height: 100px;
+  margin-bottom: 0;
+  border-bottom: 1px solid transparent;
+}
+
+
+.navbar-brand {
+  float: left;
+  padding: 10px 15px;
+  font-size: 18px;
+  line-height: 20px;
+  height: 100px;
+  display: flex;
+  align-items: left;
+}
+
+.navbar-brand img {
+  max-height: 85px;
+}
+
+/* 3. 手機版選單按鈕垂直置中 */
+.navbar-toggle {
+  position: relative;
+  float: right;
+  margin-right: 15px;
+  padding: 9px 10px;
+  margin-top: 23px;    /* 原 14px */
+  margin-bottom: 23px; /* 原 14px */
+  background-color: transparent;
+  background-image: none;
+  border: 1px solid transparent;
+  border-radius: 0;
+}
+
+/* 4. 桌機版導覽項目高度（決定 HOME 等色塊高度） */
+@media (min-width: 768px) {
+  .navbar-nav > li > a {
+    padding-top: 40px;    /* 原 21px */
+    padding-bottom: 30px; /* 原 21px */
+  }
+}
+
+.about-image-container {
+  width: 99%;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -49vw;
+  margin-top: 10px;
+  overflow: hidden;
+}
+
+.about-image-container img {
+  width: 100%;
+  height: 420px; /* 可依需求調整高度，例如 320px～480px */
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 767px) {
+  .about-image-container img {
+    height: 240px;
+  }
+}

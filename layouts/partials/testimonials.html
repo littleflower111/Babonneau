@@ -1,0 +1,82 @@
+{{ if isset .Site.Params "testimonials" }}
+{{ if .Site.Params.testimonials.enable }}
+{{ if isset .Site.Data "testimonials" }}
+{{ if gt (len .Site.Data.testimonials) 0 }}
+<section class="bar background-pentagon no-mb">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="heading text-center">
+                    <h2>{{ .Site.Params.testimonials.title }}</h2>
+                </div>
+                <p class="lead">{{ .Site.Params.testimonials.subtitle | markdownify }}</p>
+                <ul class="owl-carousel testimonials same-height-row"
+                    data-items="{{ default 4 .Site.Params.CarouselTestimonials.items }}"
+                    data-autoplay="{{ default false .Site.Params.CarouselTestimonials.auto_play }}"
+                    data-slide-speed="{{ default 2000 .Site.Params.CarouselTestimonials.slide_speed }}"
+                    data-pagination-speed="{{ default 1000 .Site.Params.CarouselTestimonials.pagination_speed }}">
+                    {{ range .Site.Data.testimonials }}
+                    {{ $testimonialText := replaceRE "\\r?\\n" "  \n" .text }}
+                    <li class="item">
+                        <div class="testimonial">
+                            <div class="text testimonial-text">
+                                <div class="testimonial-preview">{{ $testimonialText | markdownify }}</div>
+                                <button type="button" class="testimonial-expand" aria-expanded="false" aria-label="Read more"><span class="testimonial-expand-label">Read More</span><i class="fas fa-chevron-down" aria-hidden="true"></i></button>
+                            </div>
+                            <div class="bottom">
+                                <div class="icon"><i class="fas fa-quote-left"></i></div>
+                                <div class="name-picture">
+                                    <img alt="{{ .name }}" src="{{ .avatar | absURL }}">
+                                    <h5>{{ .name }}</h5>
+                                    <p>{{ .position }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    {{ end }}
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+<style>
+.testimonial-preview { max-height: 12em; line-height: 1.5; overflow: hidden; }
+.testimonial-preview.is-expanded { max-height: none; }
+.testimonial-preview p { line-height: 1.5; margin-bottom: 0; }
+.testimonial-expand { display: none; align-items: center; gap: 8px; background: none; border: 0; color: #38a7bb; cursor: pointer; font-size: 12px; font-weight: 600; letter-spacing: .04em; padding: 6px 0; transition: color .2s ease; }
+.testimonial-expand.is-visible { display: inline-flex; }
+.testimonial-expand:hover, .testimonial-expand:focus-visible { color: #267f90; }
+.testimonial-expand:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.testimonial-expand i { transition: transform .2s ease; }
+.testimonial-expand[aria-expanded="true"] i { transform: rotate(180deg); }
+</style>
+<script>
+(function () {
+    function updateTestimonialControls() {
+        document.querySelectorAll('.testimonial-text').forEach(function (container) {
+            var preview = container.querySelector('.testimonial-preview');
+            var expandButton = container.querySelector('.testimonial-expand');
+            if (preview && expandButton && preview.clientHeight > 0) {
+                expandButton.classList.toggle('is-visible', preview.scrollHeight > preview.clientHeight + 1);
+            }
+        });
+    }
+    window.addEventListener('load', updateTestimonialControls);
+    window.addEventListener('resize', updateTestimonialControls);
+    setTimeout(updateTestimonialControls, 300);
+    document.addEventListener('click', function (event) {
+        var expandButton = event.target.closest('.testimonial-expand');
+        if (!expandButton) return;
+        var preview = expandButton.parentElement.querySelector('.testimonial-preview');
+        var expanded = expandButton.getAttribute('aria-expanded') === 'true';
+        expandButton.setAttribute('aria-expanded', String(!expanded));
+        expandButton.setAttribute('aria-label', expanded ? 'Read more' : 'Read less');
+        expandButton.querySelector('.testimonial-expand-label').textContent = expanded ? 'Read More' : 'Read Less';
+        preview.classList.toggle('is-expanded', !expanded);
+    });
+})();
+</script>
+{{ end }}
+{{ end }}
+{{ end }}
+{{ end }}
