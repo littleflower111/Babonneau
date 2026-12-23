@@ -15,44 +15,21 @@ collections:
     extension: md
     format: toml-frontmatter
     slug: "{{slug}}"
-    fields: &content_fields
+    fields:
       - { label: Title, name: title, widget: string }
-      - { label: Date, name: date, widget: datetime, required: false }
-      - { label: Draft, name: draft, widget: boolean, required: false, default: false }
-      - { label: URL, name: url, widget: string, required: false }
-      - { label: Summary, name: summary, widget: text, required: false }
-      - { label: Description, name: description, widget: text, required: false }
-      - { label: Tags, name: tags, widget: list, required: false }
-      - { label: Categories, name: categories, widget: list, required: false }
-      - { label: Authors, name: authors, widget: list, required: false }
-      - { label: Banner image, name: banner, widget: image, required: false }
-      - { label: Image, name: image, widget: image, required: false }
-      - { label: Gallery, name: gallery, widget: list, required: false, field: { label: Image, name: image, widget: image } }
-      - { label: Address, name: address, widget: string, required: false }
-      - { label: Phone, name: phone, widget: string, required: false }
-      - { label: Email, name: email, widget: string, required: false }
-      - { label: Hours, name: hours, widget: string, required: false }
-      - { label: Menu or services, name: menu, widget: list, required: false }
-      - { label: Latitude, name: latitude, widget: string, required: false }
-      - { label: Longitude, name: longitude, widget: string, required: false }
-      - { label: Section intro title, name: section_intro_title, widget: string, required: false }
-      - { label: Section intro, name: section_intro, widget: text, required: false }
-      - { label: Video ID, name: video_id, widget: string, required: false }
-      - { label: Video start second, name: video_start, widget: number, required: false, value_type: int }
-      - { label: Video title, name: video_title, widget: string, required: false }
-      - { label: Video description heading, name: video_description_title, widget: string, required: false }
-      - { label: Video description, name: video_description, widget: text, required: false }
-      - { label: Page ID, name: id, widget: string, required: false }
-      - { label: Page type, name: type, widget: string, required: false }
-      - { label: Keywords, name: keywords, widget: list, required: false }
-      - { label: Weight, name: weight, widget: number, required: false, value_type: int }
-      - { label: Layout, name: layout, widget: string, required: false }
-      - { label: Client, name: client, widget: string, required: false }
-      - { label: Service, name: service, widget: string, required: false }
-      - { label: Website, name: website, widget: string, required: false }
-      - { label: Thumbnail, name: thumbnail, widget: image, required: false }
-      - { label: YouTube video ID, name: youtube_id, widget: string, required: false }
+      - { label: Date, name: date, widget: datetime }
+      - { label: Authors, name: authors, widget: list }
+      - { label: Summary, name: summary, widget: text }
+      - { label: Description, name: description, widget: text }
+      - { label: Banner image, name: banner, widget: image }
+      - { label: Gallery, name: gallery, widget: list, field: { label: Image, name: image, widget: image } }
+      - { label: Address, name: address, widget: string }
+      - { label: Phone, name: phone, widget: string }
+      - { label: Email, name: email, widget: string }
+      - { label: Hours, name: hours, widget: string }
+      - { label: Amenities, name: menu, widget: list }
       - { label: Body, name: body, widget: markdown }
+      - { label: Tags, name: tags, widget: list, required: false }
 
   - name: entertainment
     label: Entertainment
@@ -61,7 +38,21 @@ collections:
     extension: md
     format: toml-frontmatter
     slug: "{{slug}}"
-    fields: *content_fields
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Date, name: date, widget: datetime }
+      - { label: Authors, name: authors, widget: list }
+      - { label: Summary, name: summary, widget: text }
+      - { label: Description, name: description, widget: text }
+      - { label: Banner image, name: banner, widget: image }
+      - { label: Gallery, name: gallery, widget: list, field: { label: Image, name: image, widget: image } }
+      - { label: Address, name: address, widget: string }
+      - { label: Phone, name: phone, widget: string }
+      - { label: Email, name: email, widget: string }
+      - { label: Hours, name: hours, widget: string }
+      - { label: Highlights, name: menu, widget: list }
+      - { label: Body, name: body, widget: markdown }
+      - { label: Tags, name: tags, widget: list, required: false }
 
   - name: excursions
     label: Excursions
@@ -70,7 +61,21 @@ collections:
     extension: md
     format: toml-frontmatter
     slug: "{{slug}}"
-    fields: *content_fields
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Date, name: date, widget: datetime }
+      - { label: Authors, name: authors, widget: list }
+      - { label: Summary, name: summary, widget: text }
+      - { label: Description, name: description, widget: text }
+      - { label: Banner image, name: banner, widget: image }
+      - { label: Gallery, name: gallery, widget: list, field: { label: Image, name: image, widget: image } }
+      - { label: Address, name: address, widget: string }
+      - { label: Phone, name: phone, widget: string }
+      - { label: Email, name: email, widget: string }
+      - { label: Hours, name: hours, widget: string }
+      - { label: Highlights, name: menu, widget: list }
+      - { label: Body, name: body, widget: markdown }
+      - { label: Tags, name: tags, widget: list, required: false }
 
   - name: restaurant
     label: Restaurants
@@ -79,7 +84,21 @@ collections:
     extension: md
     format: toml-frontmatter
     slug: "{{slug}}"
-    fields: *content_fields
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Date, name: date, widget: datetime }
+      - { label: Authors, name: authors, widget: list }
+      - { label: Summary, name: summary, widget: text }
+      - { label: Description, name: description, widget: text }
+      - { label: Banner image, name: banner, widget: image }
+      - { label: Gallery, name: gallery, widget: list, field: { label: Image, name: image, widget: image } }
+      - { label: Address, name: address, widget: string }
+      - { label: Phone, name: phone, widget: string }
+      - { label: Email, name: email, widget: string }
+      - { label: Hours, name: hours, widget: string }
+      - { label: Menu, name: menu, widget: list }
+      - { label: Body, name: body, widget: markdown }
+      - { label: Tags, name: tags, widget: list, required: false }
 
   - name: shops
     label: Shops
@@ -88,7 +107,21 @@ collections:
     extension: md
     format: toml-frontmatter
     slug: "{{slug}}"
-    fields: *content_fields
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Date, name: date, widget: datetime }
+      - { label: Authors, name: authors, widget: list }
+      - { label: Summary, name: summary, widget: text }
+      - { label: Description, name: description, widget: text }
+      - { label: Banner image, name: banner, widget: image }
+      - { label: Gallery, name: gallery, widget: list, field: { label: Image, name: image, widget: image } }
+      - { label: Address, name: address, widget: string }
+      - { label: Phone, name: phone, widget: string }
+      - { label: Email, name: email, widget: string }
+      - { label: Hours, name: hours, widget: string }
+      - { label: Products or services, name: menu, widget: list }
+      - { label: Body, name: body, widget: markdown }
+      - { label: Tags, name: tags, widget: list, required: false }
 
   - name: transportation
     label: Transportation
@@ -97,7 +130,25 @@ collections:
     extension: md
     format: toml-frontmatter
     slug: "{{slug}}"
-    fields: *content_fields
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Date, name: date, widget: datetime, required: false }
+      - { label: Summary, name: summary, widget: text, required: false }
+      - { label: Description, name: description, widget: text, required: false }
+      - { label: Gallery, name: gallery, widget: list, required: false, field: { label: Image, name: image, widget: image } }
+      - { label: Address, name: address, widget: string, required: false }
+      - { label: Phone, name: phone, widget: string, required: false }
+      - { label: Email, name: email, widget: string, required: false }
+      - { label: Hours, name: hours, widget: string, required: false }
+      - { label: Highlights, name: menu, widget: list, required: false }
+      # - { label: Section intro title, name: section_intro_title, widget: string, required: false }
+      # - { label: Section intro, name: section_intro, widget: text, required: false }
+      - { label: YouTube video ID, name: video_id, widget: string, required: false }
+      - { label: Video start second, name: video_start, widget: number, required: false, value_type: int }
+      - { label: Video title, name: video_title, widget: string, required: false }
+      - { label: Video description heading, name: video_description_title, widget: string, required: false }
+      - { label: Video description, name: video_description, widget: text, required: false }
+      - { label: Body, name: body, widget: markdown }
 
   - name: about
     label: About
@@ -106,18 +157,22 @@ collections:
     extension: md
     format: toml-frontmatter
     slug: "{{slug}}"
-    fields: *content_fields
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Date, name: date, widget: datetime }
+      - { label: Image, name: image, widget: image }
+      - { label: Body, name: body, widget: markdown }
 
-  - name: site_pages
-    label: Site Pages
+  - name: faq
+    label: FAQ
     files:
-      - name: contact
-        label: Contact
-        file: content/contact.md
-        format: toml-frontmatter
-        fields: *content_fields
       - name: faq
         label: FAQ
         file: content/faq.md
         format: toml-frontmatter
-        fields: *content_fields
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { label: Description, name: description, widget: text }
+          - { label: Page type, name: type, widget: string }
+          - { label: Keywords, name: keywords, widget: list }
+          - { label: Body, name: body, widget: markdown }

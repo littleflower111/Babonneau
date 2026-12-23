@@ -3,8 +3,6 @@ date = '2026-10-29T10:54:03-04:00'
 draft = false
 title = 'Community History'
 url = '/about/community-history/'
-latitude = "40.7128"
-longitude = "-74.0060"
 image = "img/history.jpg"
 +++
 ### History and Development Background

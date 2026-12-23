@@ -13,8 +13,6 @@ phone = "+1 758 450 5986"
 email = "dezella1@gmail.com"
 hours = "Mon. to Thur. 06:00~20:00, Fri. to Sat. 06:00~18:00, Sun. 06:00~16:00"
 menu = ["Stew Lamb Neck", "Stew Chicken", "Stew Turkey", "BBQ chicken"]
-latitude = "14.014701603839814"
-longitude = "-60.93995020611238"
 +++
 
 This guide helps visitors and residents find shops and everyday services in Babonneau. Listings can include the products or services available, location, opening hours, and contact details.
