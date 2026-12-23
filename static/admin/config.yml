@@ -108,15 +108,6 @@ collections:
     slug: "{{slug}}"
     fields: *content_fields
 
-  - name: portfolio
-    label: Portfolio
-    folder: content/portfolio
-    create: true
-    extension: md
-    format: toml-frontmatter
-    slug: "{{slug}}"
-    fields: *content_fields
-
   - name: site_pages
     label: Site Pages
     files:
