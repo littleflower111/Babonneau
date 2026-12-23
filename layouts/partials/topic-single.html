@@ -39,7 +39,7 @@
           <div class="col-md-9" id="topic-post">
             <header class="topic-hero">
               <h1>{{ .Title }}</h1>
-              {{ with .Params.description }}<p class="topic-intro">{{ . | markdownify }}</p>{{ end }}
+              {{ with (.Params.summary | default .Params.description) }}<p class="topic-intro">{{ . | markdownify }}</p>{{ end }}
               {{ with .Params.banner }}
               <img class="topic-banner" src="{{ . | relURL }}" alt="{{ $.Params.banner_alt | default $.Title }}">
               {{ end }}

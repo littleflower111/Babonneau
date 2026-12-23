@@ -29,7 +29,7 @@
         <div class="row restaurant-hero">
           <div class="{{ if $hasImage }}col-md-7{{ else }}col-md-12{{ end }}">
             <h1>{{ .Title }}</h1>
-            {{ with .Params.description }}<p class="restaurant-intro">{{ . | markdownify }}</p>{{ end }}
+            {{ with (.Params.summary | default .Params.description) }}<p class="restaurant-intro">{{ . | markdownify }}</p>{{ end }}
             <div class="restaurant-content">{{ .Content }}</div>
           </div>
           {{ if $hasImage }}
