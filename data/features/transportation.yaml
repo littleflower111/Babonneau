@@ -1,5 +1,5 @@
 weight: 4
 name: "Transportation"
 icon: "fas fa-bus"
-url: "http://localhost:1313/hugo-universal-theme/transportation/"
+url: "/transportation/"
 description: "Navigate Babonneau with ease using convenient local route minibuses, reliable taxi services, and clear travel directions."

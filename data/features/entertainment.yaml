@@ -1,5 +1,5 @@
 weight: 3
 name: "Entertainment"
 icon: "fas fa-music"
-url: "http://localhost:1313/hugo-universal-theme/entertainment/"
+url: "/entertainment/"
 description: "Experience lively community events, traditional music, cultural performances, and vibrant local gatherings throughout the year."

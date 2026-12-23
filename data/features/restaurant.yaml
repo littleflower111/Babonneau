@@ -1,5 +1,5 @@
 weight: 1
 name: "Restaurant"
 icon: "fas fa-utensils"
-url: "http://localhost:1313/hugo-universal-theme/restaurant/"
+url: "/restaurant/"
 description: "Savor authentic Saint Lucian flavors, freshly prepared local dishes, and warm community dining experiences across Babonneau."

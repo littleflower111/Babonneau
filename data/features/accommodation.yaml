@@ -1,5 +1,5 @@
 weight: 2
 name: "Accommodation"
 icon: "fas fa-house-chimney"
-url: "http://localhost:1313/hugo-universal-theme/accommodation/"
+url: "/accommodation/"
 description: "Relax in welcoming local guesthouses, cozy hillside stays, and peaceful retreats surrounded by lush tropical nature."

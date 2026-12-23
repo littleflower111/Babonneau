@@ -1,5 +1,5 @@
 weight: 5
 name: "Shop"
 icon: "fas fa-store"
-url: "http://localhost:1313/hugo-universal-theme/shops/"
+url: "/shops/"
 description: "Browse neighborhood mini marts, fresh local produce, and community-run shops for everyday essentials and unique local goods."
