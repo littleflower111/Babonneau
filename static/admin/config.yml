@@ -8,6 +8,59 @@ public_folder: /uploads
 publish_mode: simple
 
 collections:
+  - name: topic_homepages
+    label: Topic Homepages
+    files:
+      - name: accommodation_home
+        label: Accommodation Homepage
+        file: content/accommodation/_index.md
+        format: toml-frontmatter
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { label: Body, name: body, widget: markdown, required: false }
+      - name: entertainment_home
+        label: Entertainment Homepage
+        file: content/entertainment/_index.md
+        format: toml-frontmatter
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { label: Body, name: body, widget: markdown, required: false }
+      - name: excursions_home
+        label: Excursions Homepage
+        file: content/excursions/_index.md
+        format: toml-frontmatter
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { label: Body, name: body, widget: markdown, required: false }
+      - name: restaurant_home
+        label: Restaurant Homepage
+        file: content/restaurant/_index.md
+        format: toml-frontmatter
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { label: Body, name: body, widget: markdown, required: false }
+      - name: shops_home
+        label: Shops Homepage
+        file: content/shops/_index.md
+        format: toml-frontmatter
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { label: Body, name: body, widget: markdown, required: false }
+      - name: transportation_home
+        label: Transportation Homepage
+        file: content/transportation/_index.md
+        format: toml-frontmatter
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { label: Section intro title, name: section_intro_title, widget: string }
+          - { label: Section intro, name: section_intro, widget: text }
+          - { label: YouTube video ID, name: video_id, widget: string }
+          - { label: Video start second, name: video_start, widget: number, value_type: int }
+          - { label: Video title, name: video_title, widget: string }
+          - { label: Video description heading, name: video_description_title, widget: string }
+          - { label: Video description, name: video_description, widget: text }
+          - { label: Body, name: body, widget: markdown }
+
   - name: accommodation
     label: Accommodation
     folder: content/accommodation
@@ -15,7 +68,9 @@ collections:
     extension: md
     format: toml-frontmatter
     slug: "{{slug}}"
+    filter: { field: cms_kind, value: post }
     fields:
+      - { label: CMS kind, name: cms_kind, widget: hidden, default: post }
       - { label: Title, name: title, widget: string }
       - { label: Date, name: date, widget: datetime }
       - { label: Authors, name: authors, widget: list }
@@ -38,7 +93,9 @@ collections:
     extension: md
     format: toml-frontmatter
     slug: "{{slug}}"
+    filter: { field: cms_kind, value: post }
     fields:
+      - { label: CMS kind, name: cms_kind, widget: hidden, default: post }
       - { label: Title, name: title, widget: string }
       - { label: Date, name: date, widget: datetime }
       - { label: Authors, name: authors, widget: list }
@@ -61,7 +118,9 @@ collections:
     extension: md
     format: toml-frontmatter
     slug: "{{slug}}"
+    filter: { field: cms_kind, value: post }
     fields:
+      - { label: CMS kind, name: cms_kind, widget: hidden, default: post }
       - { label: Title, name: title, widget: string }
       - { label: Date, name: date, widget: datetime }
       - { label: Authors, name: authors, widget: list }
@@ -84,7 +143,9 @@ collections:
     extension: md
     format: toml-frontmatter
     slug: "{{slug}}"
+    filter: { field: cms_kind, value: post }
     fields:
+      - { label: CMS kind, name: cms_kind, widget: hidden, default: post }
       - { label: Title, name: title, widget: string }
       - { label: Date, name: date, widget: datetime }
       - { label: Authors, name: authors, widget: list }
@@ -107,7 +168,9 @@ collections:
     extension: md
     format: toml-frontmatter
     slug: "{{slug}}"
+    filter: { field: cms_kind, value: post }
     fields:
+      - { label: CMS kind, name: cms_kind, widget: hidden, default: post }
       - { label: Title, name: title, widget: string }
       - { label: Date, name: date, widget: datetime }
       - { label: Authors, name: authors, widget: list }
@@ -130,25 +193,24 @@ collections:
     extension: md
     format: toml-frontmatter
     slug: "{{slug}}"
+    filter: { field: cms_kind, value: post }
     fields:
+      - { label: CMS kind, name: cms_kind, widget: hidden, default: post }
       - { label: Title, name: title, widget: string }
-      - { label: Date, name: date, widget: datetime, required: false }
-      - { label: Summary, name: summary, widget: text, required: false }
-      - { label: Description, name: description, widget: text, required: false }
-      - { label: Gallery, name: gallery, widget: list, required: false, field: { label: Image, name: image, widget: image } }
-      - { label: Address, name: address, widget: string, required: false }
-      - { label: Phone, name: phone, widget: string, required: false }
-      - { label: Email, name: email, widget: string, required: false }
-      - { label: Hours, name: hours, widget: string, required: false }
-      - { label: Highlights, name: menu, widget: list, required: false }
-      # - { label: Section intro title, name: section_intro_title, widget: string, required: false }
-      # - { label: Section intro, name: section_intro, widget: text, required: false }
-      - { label: YouTube video ID, name: video_id, widget: string, required: false }
-      - { label: Video start second, name: video_start, widget: number, required: false, value_type: int }
-      - { label: Video title, name: video_title, widget: string, required: false }
-      - { label: Video description heading, name: video_description_title, widget: string, required: false }
-      - { label: Video description, name: video_description, widget: text, required: false }
+      - { label: Date, name: date, widget: datetime }
+      - { label: Authors, name: authors, widget: list }
+      - { label: Summary, name: summary, widget: text }
+      - { label: Description, name: description, widget: text }
+      - { label: Banner image, name: banner, widget: image }
+      - { label: Gallery, name: gallery, widget: list, field: { label: Image, name: image, widget: image } }
+      - { label: Address, name: address, widget: string }
+      - { label: Phone, name: phone, widget: string }
+      - { label: Email, name: email, widget: string }
+      - { label: Hours, name: hours, widget: string }
+      - { label: Highlights, name: menu, widget: list }
       - { label: Body, name: body, widget: markdown }
+      - { label: Tags, name: tags, widget: list, required: false }
+
 
   - name: about
     label: About
@@ -173,6 +235,5 @@ collections:
         fields:
           - { label: Title, name: title, widget: string }
           - { label: Description, name: description, widget: text }
-          - { label: Page type, name: type, widget: string }
           - { label: Keywords, name: keywords, widget: list }
           - { label: Body, name: body, widget: markdown }

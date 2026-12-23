@@ -1,4 +1,5 @@
 +++
+cms_kind = "post"
 title = "Aplough Supermarket & Wholesale"
 date = "2026-12-15"
 tags = ["retail", "clothing", "Christmas"]

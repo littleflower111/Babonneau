@@ -1,4 +1,5 @@
 +++
+cms_kind = "post"
 title = "Saline's Place"
 date = "2026-12-16"
 tags = ["meal", "BBQ", "Christmas"]

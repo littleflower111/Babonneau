@@ -1,4 +1,5 @@
 +++
+cms_kind = "post"
 title = "Excursions in Babonneau"
 date = "2026-12-15"
 summary = "A starting guide to excursions and guided activities in Babonneau."

@@ -1,4 +1,5 @@
 +++
+cms_kind = "post"
 title = "Places to Stay in Babonneau"
 date = "2026-12-01T21:29:20+02:00"
 summary = "A guide to accommodation information for visitors planning a stay in Babonneau."

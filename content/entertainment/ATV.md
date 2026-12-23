@@ -1,4 +1,5 @@
 +++
+cms_kind = "post"
 title = "AANANSI ATV Tours"
 date = "2026-12-15"
 tags = ["ATV", "forest"]

@@ -1,4 +1,5 @@
 +++
+cms_kind = "post"
 title = "The Shelter"
 date = "2026-12-15"
 tags = ["meal", "Drinks", "Night Life"]

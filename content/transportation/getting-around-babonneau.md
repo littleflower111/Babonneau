@@ -1,4 +1,5 @@
 +++
+cms_kind = "post"
 title = "Getting Around Babonneau"
 date = "2026-12-15"
 summary = "A practical starting point for transportation information in Babonneau."
