@@ -108,7 +108,7 @@ collections:
       - { label: Address, name: address, widget: string }
       - { label: Address map link, name: address_url, widget: string, required: false, hint: Paste a Google Maps URL }
       - { label: Phone, name: phone, widget: string }
-      - { label: Email, name: email, widget: string }
+      - { label: Email, name: email, widget: string, required: false }
       - { label: Hours, name: hours, widget: string }
       - { label: Amenities, name: menu, widget: list }
       - { label: Body, name: body, widget: markdown }
@@ -133,7 +133,7 @@ collections:
       - { label: Address, name: address, widget: string }
       - { label: Address map link, name: address_url, widget: string, required: false, hint: Paste a Google Maps URL }
       - { label: Phone, name: phone, widget: string }
-      - { label: Email, name: email, widget: string }
+      - { label: Email, name: email, widget: string, required: false }
       - { label: Hours, name: hours, widget: string }
       - { label: Highlights, name: menu, widget: list }
       - { label: Body, name: body, widget: markdown }
@@ -158,7 +158,7 @@ collections:
       - { label: Address, name: address, widget: string }
       - { label: Address map link, name: address_url, widget: string, required: false, hint: Paste a Google Maps URL }
       - { label: Phone, name: phone, widget: string }
-      - { label: Email, name: email, widget: string }
+      - { label: Email, name: email, widget: string, required: false }
       - { label: Hours, name: hours, widget: string }
       - { label: Highlights, name: menu, widget: list }
       - { label: Body, name: body, widget: markdown }
@@ -183,7 +183,7 @@ collections:
       - { label: Address, name: address, widget: string }
       - { label: Address map link, name: address_url, widget: string, required: false, hint: Paste a Google Maps URL }
       - { label: Phone, name: phone, widget: string }
-      - { label: Email, name: email, widget: string }
+      - { label: Email, name: email, widget: string, required: false }
       - { label: Hours, name: hours, widget: string }
       - { label: Menu, name: menu, widget: list }
       - { label: Body, name: body, widget: markdown }
@@ -208,7 +208,7 @@ collections:
       - { label: Address, name: address, widget: string }
       - { label: Address map link, name: address_url, widget: string, required: false, hint: Paste a Google Maps URL }
       - { label: Phone, name: phone, widget: string }
-      - { label: Email, name: email, widget: string }
+      - { label: Email, name: email, widget: string, required: false }
       - { label: Hours, name: hours, widget: string }
       - { label: Products or services, name: menu, widget: list }
       - { label: Body, name: body, widget: markdown }
@@ -233,7 +233,7 @@ collections:
       - { label: Address, name: address, widget: string }
       - { label: Address map link, name: address_url, widget: string, required: false, hint: Paste a Google Maps URL }
       - { label: Phone, name: phone, widget: string }
-      - { label: Email, name: email, widget: string }
+      - { label: Email, name: email, widget: string, required: false }
       - { label: Hours, name: hours, widget: string }
       - { label: Highlights, name: menu, widget: list }
       - { label: Body, name: body, widget: markdown }
