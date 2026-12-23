@@ -8,6 +8,34 @@ public_folder: /uploads
 publish_mode: simple
 
 collections:
+  - name: testimonials
+    label: Testimonials
+    folder: data/testimonials
+    create: true
+    extension: yaml
+    format: yaml
+    identifier_field: name
+    slug: "{{slug}}"
+    fields:
+      - { label: Name, name: name, widget: string }
+      - { label: Position, name: position, widget: string }
+      - { label: Avatar, name: avatar, widget: image }
+      - { label: Testimonial, name: text, widget: text }
+
+  - name: carousel
+    label: Homepage Carousel
+    folder: data/carousel
+    create: true
+    extension: yaml
+    format: yaml
+    identifier_field: title
+    slug: "{{slug}}"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Order, name: weight, widget: number, value_type: int }
+      - { label: Description, name: description, widget: text }
+      - { label: Image, name: image, widget: image }
+
   - name: Destination
     label: Destination
     files:
