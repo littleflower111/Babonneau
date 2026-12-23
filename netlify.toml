@@ -1,0 +1,6 @@
+﻿[build]
+  command = 'hugo --themesDir themes --baseURL "$URL"'
+  publish = 'public'
+
+[build.environment]
+  HUGO_VERSION = '0.166.0'
