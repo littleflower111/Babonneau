@@ -1,6 +1,6 @@
 baseurl = "http://localhost:1313/hugo-universal-theme/"
 # baseurl = "https://devcows.github.io/hugo-universal-theme/" # Configure URL. if using gh-pages https://github.com/<username>/hugo-universal-theme URL: https://<username>.github.io/hugo-universal-theme/
-title = "Universal"
+title = "Babonneau"
 theme = "hugo-universal-theme"
 languageCode = "en-us"
 # Site language. Available translations in the theme's `/i18n` directory.
@@ -254,11 +254,7 @@ pluralizelisttitles = false
 # Enable or disable top bar with social icons
 [params.topbar]
     enable = true
-    text = """<p class="hidden-sm hidden-xs">Contact us on +1 758 518 7050 or babonneauyouthsynergy@gmail.com.</p>
-      <p class="hidden-md hidden-lg"><a href="tel:+1 758 518 7050" data-animate-hover="pulse"><i class="fas fa-phone"></i></a>
-      <a href="mailto:babonneauyouthsynergy@gmail.com" data-animate-hover="pulse"><i class="fas fa-envelope"></i></a>
-      </p>
-      """
+    text = """<p class="hidden-sm hidden-xs">Contact us on +1 758 518 7050 or babonneauyouthsynergy@gmail.com.</p>"""
 
 # Enable and disable widgets for the right sidebar
 [params.widgets]
