@@ -1,0 +1,132 @@
+backend:
+  name: turbo-github
+  turbo_site_id: REPLACE_WITH_DECAP_TURBO_SITE_ID
+  branch: main
+
+media_folder: static/uploads
+public_folder: /uploads
+publish_mode: simple
+
+collections:
+  - name: accommodation
+    label: Accommodation
+    folder: content/accommodation
+    create: true
+    extension: md
+    format: toml-frontmatter
+    slug: "{{slug}}"
+    fields: &content_fields
+      - { label: Title, name: title, widget: string }
+      - { label: Date, name: date, widget: datetime, required: false }
+      - { label: Draft, name: draft, widget: boolean, required: false, default: false }
+      - { label: URL, name: url, widget: string, required: false }
+      - { label: Summary, name: summary, widget: text, required: false }
+      - { label: Description, name: description, widget: text, required: false }
+      - { label: Tags, name: tags, widget: list, required: false }
+      - { label: Categories, name: categories, widget: list, required: false }
+      - { label: Authors, name: authors, widget: list, required: false }
+      - { label: Banner image, name: banner, widget: image, required: false }
+      - { label: Image, name: image, widget: image, required: false }
+      - { label: Gallery, name: gallery, widget: list, required: false, field: { label: Image, name: image, widget: image } }
+      - { label: Address, name: address, widget: string, required: false }
+      - { label: Phone, name: phone, widget: string, required: false }
+      - { label: Email, name: email, widget: string, required: false }
+      - { label: Hours, name: hours, widget: string, required: false }
+      - { label: Menu or services, name: menu, widget: list, required: false }
+      - { label: Latitude, name: latitude, widget: string, required: false }
+      - { label: Longitude, name: longitude, widget: string, required: false }
+      - { label: Section intro title, name: section_intro_title, widget: string, required: false }
+      - { label: Section intro, name: section_intro, widget: text, required: false }
+      - { label: Video ID, name: video_id, widget: string, required: false }
+      - { label: Video start second, name: video_start, widget: number, required: false, value_type: int }
+      - { label: Video title, name: video_title, widget: string, required: false }
+      - { label: Video description heading, name: video_description_title, widget: string, required: false }
+      - { label: Video description, name: video_description, widget: text, required: false }
+      - { label: Page ID, name: id, widget: string, required: false }
+      - { label: Page type, name: type, widget: string, required: false }
+      - { label: Keywords, name: keywords, widget: list, required: false }
+      - { label: Weight, name: weight, widget: number, required: false, value_type: int }
+      - { label: Layout, name: layout, widget: string, required: false }
+      - { label: Client, name: client, widget: string, required: false }
+      - { label: Service, name: service, widget: string, required: false }
+      - { label: Website, name: website, widget: string, required: false }
+      - { label: Thumbnail, name: thumbnail, widget: image, required: false }
+      - { label: YouTube video ID, name: youtube_id, widget: string, required: false }
+      - { label: Body, name: body, widget: markdown }
+
+  - name: entertainment
+    label: Entertainment
+    folder: content/entertainment
+    create: true
+    extension: md
+    format: toml-frontmatter
+    slug: "{{slug}}"
+    fields: *content_fields
+
+  - name: excursions
+    label: Excursions
+    folder: content/excursions
+    create: true
+    extension: md
+    format: toml-frontmatter
+    slug: "{{slug}}"
+    fields: *content_fields
+
+  - name: restaurant
+    label: Restaurants
+    folder: content/restaurant
+    create: true
+    extension: md
+    format: toml-frontmatter
+    slug: "{{slug}}"
+    fields: *content_fields
+
+  - name: shops
+    label: Shops
+    folder: content/shops
+    create: true
+    extension: md
+    format: toml-frontmatter
+    slug: "{{slug}}"
+    fields: *content_fields
+
+  - name: transportation
+    label: Transportation
+    folder: content/transportation
+    create: true
+    extension: md
+    format: toml-frontmatter
+    slug: "{{slug}}"
+    fields: *content_fields
+
+  - name: about
+    label: About
+    folder: content/about
+    create: true
+    extension: md
+    format: toml-frontmatter
+    slug: "{{slug}}"
+    fields: *content_fields
+
+  - name: portfolio
+    label: Portfolio
+    folder: content/portfolio
+    create: true
+    extension: md
+    format: toml-frontmatter
+    slug: "{{slug}}"
+    fields: *content_fields
+
+  - name: site_pages
+    label: Site Pages
+    files:
+      - name: contact
+        label: Contact
+        file: content/contact.md
+        format: toml-frontmatter
+        fields: *content_fields
+      - name: faq
+        label: FAQ
+        file: content/faq.md
+        format: toml-frontmatter
+        fields: *content_fields
