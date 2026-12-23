@@ -1,0 +1,13 @@
+﻿{{- with .Params.video_id -}}
+<div class="topic-video-embed{{ if $.Params.video_description }} has-description{{ end }}">
+  {{ with $.Params.video_description }}
+    <div class="topic-video-copy">
+      <h2>{{ $.Params.video_description_title | default "About this video" }}</h2>
+      <div>{{ . | markdownify }}</div>
+    </div>
+  {{ end }}
+  <div class="topic-video-embed-frame">
+    <iframe src="https://www.youtube-nocookie.com/embed/{{ . }}{{ with $.Params.video_start }}?start={{ . }}{{ end }}" title="{{ $.Params.video_title | default $.Title }}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+  </div>
+</div>
+{{- end -}}

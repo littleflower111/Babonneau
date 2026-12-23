@@ -105,11 +105,38 @@ function sliders () {
       itemsMobile: [480, 1]
     })
 
+    var testimonialsInitialized = false;
     $('.testimonials').owlCarousel({
       items: ($('.testimonials').attr('data-items') || 4),
       slideSpeed: ($('.testimonials').attr('data-slide-speed') || 2000),
       paginationSpeed: ($('.testimonials').attr('data-pagination-speed') || 1000),
       autoPlay: $('.testimonials').attr('data-autoplay') === 'true',
+      navigation: true,
+      rewindNav: false,
+      navigationText: ['<i class="fas fa-angle-left"></i>', '<i class="fas fa-angle-right"></i>'],
+      afterAction: function () {
+        if (!testimonialsInitialized) {
+          testimonialsInitialized = true;
+          return;
+        }
+        document.querySelectorAll('.testimonials .testimonial-expand[aria-expanded="true"]').forEach(function (expandButton) {
+          var preview = expandButton.parentElement.querySelector('.testimonial-preview');
+          expandButton.setAttribute('aria-expanded', 'false');
+          expandButton.setAttribute('aria-label', 'Read more');
+          expandButton.querySelector('.testimonial-expand-label').textContent = 'Read More';
+          if (preview) preview.classList.remove('is-expanded');
+        });
+        var testimonialSection = document.querySelector('.testimonials').closest('section');
+        if (testimonialSection) {
+          var bounds = testimonialSection.getBoundingClientRect();
+          if (bounds.top < 0 || bounds.bottom > window.innerHeight) {
+            window.scrollTo({
+              top: window.pageYOffset + bounds.top,
+              behavior: 'smooth'
+            });
+          }
+        }
+      },
       itemsDesktopSmall: [990, 3],
       itemsTablet: [768, 2],
       itemsMobile: [480, 1]

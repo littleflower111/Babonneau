@@ -1,4 +1,4 @@
-/* your styles go here */
+﻿/* your styles go here */
 /* Example site test */
 
 .box-image-text .image {
@@ -48,7 +48,7 @@
   letter-spacing: 0.08em;
 }
 
-/* 1. 導覽列整體高度 */
+/* 1. 撠汗?嚙賣擃蕭?嚙?*/
 .navbar {
   position: relative;
   min-height: 100px;
@@ -71,41 +71,47 @@
   max-height: 85px;
 }
 
-/* 3. 手機版選單按鈕垂直置中 */
+/* 3. ?嚙踝蕭??嚙賡?嚙踝蕭??嚙踝蕭??嚙賜蔭嚙?*/
 .navbar-toggle {
   position: relative;
   float: right;
   margin-right: 15px;
   padding: 9px 10px;
-  margin-top: 23px;    /* 原 14px */
-  margin-bottom: 23px; /* 原 14px */
+  margin-top: 23px;    /* ??14px */
+  margin-bottom: 23px; /* ??14px */
   background-color: transparent;
   background-image: none;
   border: 1px solid transparent;
   border-radius: 0;
 }
 
-/* 4. 桌機版導覽項目高度（決定 HOME 等色塊高度） */
+/* 4. 獢蕭??嚙踝蕭?閬踝蕭??嚙踝蕭?摨佗蕭?瘙綽蕭? HOME 蝑憛蕭?摨佗蕭? */
 @media (min-width: 768px) {
   .navbar-nav > li > a {
-    padding-top: 40px;    /* 原 21px */
-    padding-bottom: 30px; /* 原 21px */
+    padding-top: 40px;    /* ??21px */
+    padding-bottom: 30px; /* ??21px */
+    text-decoration: none;
   }
 }
 
+.navbar ul.nav > li > a {
+  text-transform: uppercase;
+  text-decoration: none;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  border-top: solid 5px transparent;
+}
+
 .about-image-container {
-  width: 99%;
+  width: 100%;
   position: relative;
-  left: 50%;
-  right: 50%;
-  margin-left: -49vw;
   margin-top: 10px;
   overflow: hidden;
 }
 
 .about-image-container img {
   width: 100%;
-  height: 420px; /* 可依需求調整高度，例如 320px～480px */
+  height: 420px; /* ?嚙踝蕭??嚙賣?隤?嚙踝蕭?摨佗蕭?靘蕭? 320px嚙?80px */
   object-fit: cover;
   display: block;
 }
@@ -114,4 +120,88 @@
   .about-image-container img {
     height: 240px;
   }
+}
+
+@media (min-width: 768px) {
+  .navbar .yamm-fw .dropdown-menu {
+    left: auto !important;
+    right: 0 !important;
+    width: auto !important;
+    min-width: 560px;
+    max-width: 960px;
+  }
+}
+/* Keep testimonial pagination below the cards and place arrows outside the edges. */
+.testimonials {
+  position: relative;
+}
+
+.testimonials .owl-controls {
+  position: static;
+  margin-top: 24px;
+  transform: none;
+}
+
+.testimonials .owl-controls .owl-buttons {
+  position: absolute;
+  top: 50%;
+  left: -36px;
+  right: -36px;
+  display: flex;
+  justify-content: space-between;
+  width: auto;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.testimonials .owl-controls .owl-buttons div {
+  pointer-events: auto;
+  margin: 0;
+}
+
+@media (max-width: 767px) {
+  .testimonials .owl-controls .owl-buttons {
+    left: -8px;
+    right: -8px;
+  }
+}
+
+.topic-section-content { margin: 24px 0 52px; padding: 26px; border-radius: 14px; background: #f3f7f5; }
+@media (max-width: 767px) {
+  .topic-section-content { margin: 20px 0 40px; padding: 18px; }
+}
+.topic-video-embed { display: flex; align-items: center; justify-content: center; gap: 40px; max-width: 900px; margin: 0 auto; }
+.topic-video-embed.has-description { justify-content: space-between; align-items: flex-start; }
+.topic-video-copy { flex: 1; margin-top: 12px; color: #52636a; font-size: 17px; line-height: 1.8; }
+.topic-video-copy h2 { margin: 0 0 16px; color: #176b70; font-size: 24px; font-weight: 700; }
+.topic-video-embed-frame { flex: 0 0 min(100%, 315px); width: min(100%, 315px); aspect-ratio: 9 / 16; overflow: hidden; border-radius: 12px; background: #111; box-shadow: 0 12px 28px rgba(0, 0, 0, .18); }
+.topic-video-embed iframe { display: block; width: 100%; height: 100%; border: 0; }
+@media (max-width: 767px) {
+  .topic-video-embed { flex-direction: column; align-items: stretch; gap: 22px; }
+  .topic-video-embed-frame { align-self: center; }
+}
+.topic-section-copy { margin: 8px 0 38px; padding: 0 26px; color: #52636a; font-size: 17px; line-height: 1.8; }
+.topic-section-copy h2 { margin: 28px 0 12px; color: #176b70; font-size: 24px; font-weight: 700; }
+.topic-section-copy p { margin-bottom: 12px; }
+@media (max-width: 767px) { .topic-section-copy { padding: 0 18px; } }
+.topic-section-intro { margin: 0 0 20px; padding: 0 26px; color: #52636a; }
+.topic-section-intro h2 { position: relative; display: inline-block; margin: 0 0 14px; padding-bottom: 10px; color: #173b43; font-size: 32px; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
+.topic-section-intro h2::after { position: absolute; bottom: 0; left: 0; width: 300px; height: 4px; border-radius: 2px; background: #77a66a; content: ""; }
+@media (max-width: 767px) { .topic-section-intro h2 { font-size: 27px; } }
+.topic-section-intro p { margin: 0; font-size: 17px; line-height: 1.7; }
+@media (max-width: 767px) { .topic-section-intro { padding: 0 18px; } }
+/* Make Latest News banners fill the same fixed area as the green hover overlay. */
+.box-image-text.blog .top .image {
+  width: 100%;
+  height: 190px;
+  overflow: hidden;
+}
+
+.box-image-text.blog .top .image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  object-position: center;
 }

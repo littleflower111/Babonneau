@@ -1,0 +1,140 @@
+﻿<!DOCTYPE html>
+<html lang="{{ .Site.LanguageCode }}">
+  <head>
+    {{ partial "headers.html" . }}
+    {{ partial "custom_headers.html" . }}
+    <style>
+      .topic-page { color: #52636a; }
+      .topic-hero { padding: 40px 0 24px; }
+      .topic-hero h1 { margin: 0 0 12px; color: #173b43; font-size: clamp(34px, 5vw, 54px); font-weight: 800; }
+      .topic-intro { color: #607078; font-size: 18px; line-height: 1.8; }
+      .topic-banner { display: block; width: 100%; max-height: 440px; margin-top: 20px; object-fit: cover; border-radius: 10px; }
+      .topic-content { font-size: 16px; line-height: 1.85; }
+      .topic-content h2, .topic-content h3 { margin-top: 32px; color: #176b70; }
+      .topic-panel { margin: 24px 0; padding: 24px; border-radius: 12px; background: #f5f8f6; }
+      .topic-panels-row { display: flex; flex-wrap: wrap; align-items: stretch; }
+      .topic-panels-row > div { display: flex; }
+      .topic-panels-row .topic-panel { width: 100%; }
+      @media (max-width: 991px) { .topic-panels-row > div { flex: 0 0 100%; width: 100%; } }
+      .topic-panel h2, .topic-gallery h2, .topic-map h2 { margin: 0 0 18px; color: #176b70; font-size: 23px; font-weight: 700; }
+      .topic-panel p { margin: 7px 0; }
+      .topic-menu { padding-left: 20px; }
+      .topic-menu li { padding: 5px 0; }
+      .topic-gallery { margin: 24px 0; }
+      .topic-gallery img { display: block; width: 100%; height: 220px; margin-bottom: 20px; object-fit: cover; border-radius: 10px; }
+      .topic-map { margin: 24px 0 40px; }      .topic-photo-link { display: block; cursor: zoom-in; }
+      .topic-lightbox[hidden] { display: none; }
+      .topic-lightbox { position: fixed; inset: 0; z-index: 3000; display: flex; align-items: center; justify-content: center; padding: 48px 24px 24px; background: rgba(0, 0, 0, .9); }
+      .topic-lightbox img { max-width: min(100%, 1200px); max-height: calc(100vh - 72px); object-fit: contain; }
+      .topic-lightbox-close { position: absolute; top: 16px; right: 20px; padding: 4px 12px; border: 0; background: transparent; color: #fff; font-size: 36px; line-height: 1; cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <div id="all">
+      {{ partial "top.html" . }}
+      {{ partial "nav.html" . }}
+
+      <main id="content" class="container topic-page">
+        <div class="row">
+          <div class="col-md-9" id="topic-post">
+            <header class="topic-hero">
+              <h1>{{ .Title }}</h1>
+              {{ with .Params.description }}<p class="topic-intro">{{ . | markdownify }}</p>{{ end }}
+              {{ with .Params.banner }}
+              <img class="topic-banner" src="{{ . | relURL }}" alt="{{ $.Params.banner_alt | default $.Title }}">
+              {{ end }}
+            </header>
+
+            <div class="topic-content">{{ .Content }}</div>
+
+            <div class="row topic-panels-row">
+              {{ if or .Params.address .Params.phone .Params.email .Params.hours .Params.website }}
+              <div class="{{ if .Params.menu }}col-md-5{{ else }}col-md-12{{ end }}">
+                <section class="topic-panel">
+                  <h2>Visit or contact</h2>
+                  {{ with .Params.address }}<p><strong>Address:</strong> {{ . }}</p>{{ end }}
+                  {{ with .Params.phone }}<p><strong>Phone:</strong> <a href="tel:{{ . }}">{{ . }}</a></p>{{ end }}
+                  {{ with .Params.email }}<p><strong>Email:</strong> <a href="mailto:{{ . }}">{{ . }}</a></p>{{ end }}
+                  {{ with .Params.hours }}<p><strong>Opening Hours:<br></strong> {{ . }}</p>{{ end }}
+                  {{ with .Params.website }}<p><a class="btn btn-template-main" href="{{ . }}" target="_blank" rel="noopener">Visit website</a></p>{{ end }}
+                </section>
+              </div>
+              {{ end }}
+              {{ with .Params.menu }}
+              <div class="{{ if or $.Params.address $.Params.phone $.Params.email $.Params.hours $.Params.website }}col-md-7{{ else }}col-md-12{{ end }}">
+                <section class="topic-panel">
+                  <h2>{{ $.Params.menu_title | default "Highlights" }}</h2>
+                  <ul class="topic-menu">
+                    {{ range . }}<li>{{ . | markdownify }}</li>{{ end }}
+                  </ul>
+                </section>
+              </div>
+              {{ end }}
+            </div>
+
+            {{ $images := slice }}
+            {{ with .Params.gallery }}{{ $images = . }}{{ end }}
+            {{ if not $images }}{{ with .Params.restaurant_image }}{{ $images = slice . }}{{ end }}{{ end }}
+            {{ with $images }}
+            <section class="topic-gallery">
+              <h2>Photos</h2>
+              <div class="row">
+                {{ range first 3 . }}
+                <div class="col-xs-12 col-sm-4">
+                  <a class="topic-photo-link" href="{{ . | relURL }}" aria-label="View photo: {{ $.Title }}"><img src="{{ . | relURL }}" alt="{{ $.Title }}"></a>
+                </div>
+                {{ end }}
+              </div>
+            </section>
+            {{ end }}
+
+            {{ if and .Params.latitude .Params.longitude }}
+            <section class="topic-map">
+              <h2>Location</h2>
+              {{ partial "map.html" . }}
+            </section>
+            {{ end }}
+          </div>
+
+          <aside class="col-md-3">
+            {{ partial "sidebar.html" . }}
+          </aside>
+        </div>
+      </main>
+      <div class="topic-lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+        <button type="button" class="topic-lightbox-close" aria-label="Close photo viewer">&times;</button>
+        <img src="" alt="">
+      </div>      {{ partial "footer.html" . }}
+    </div>
+    <script>
+      (function () {
+        var viewer = document.querySelector('.topic-lightbox');
+        if (!viewer) return;
+        var viewerImage = viewer.querySelector('img');
+        var closeButton = viewer.querySelector('.topic-lightbox-close');
+        var activePhotoLink;
+        function closeViewer() {
+          viewer.hidden = true;
+          viewerImage.src = '';
+          if (activePhotoLink) activePhotoLink.focus();
+        }
+        document.addEventListener('click', function (event) {
+          var photoLink = event.target.closest('.topic-photo-link');
+          if (photoLink) {
+            event.preventDefault();
+            activePhotoLink = photoLink;
+            viewerImage.src = photoLink.href;
+            viewerImage.alt = photoLink.querySelector('img').alt;
+            viewer.hidden = false;
+            closeButton.focus();
+            return;
+          }
+          if (event.target === viewer || event.target.closest('.topic-lightbox-close')) closeViewer();
+        });
+        document.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape' && !viewer.hidden) closeViewer();
+        });
+      })();
+    </script>    {{ partial "scripts.html" . }}
+  </body>
+</html>

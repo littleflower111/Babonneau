@@ -1,0 +1,35 @@
+﻿<div class="row portfolio-feature{{ if .Params.youtube_id }} has-video{{ end }}">
+  <div class="{{ if .Params.youtube_id }}col-md-5 portfolio-media{{ else }}col-md-8{{ end }}">
+    {{ with .Params.youtube_id }}
+      <div class="portfolio-video-stage">
+        <div class="portfolio-video">
+          <iframe src="https://www.youtube-nocookie.com/embed/{{ . }}?start=15" title="{{ $.Title }} video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+      </div>
+    {{ else }}
+      {{ with .Params.image }}
+        <img src="{{ . | relURL }}" class="img-responsive" alt="{{ $.Title }}" />
+      {{ else with .Params.thumbnail }}
+        <img src="{{ . | relURL }}" class="img-responsive" alt="{{ $.Title }}" />
+      {{ end }}
+    {{ end }}
+  </div>
+  <div class="{{ if .Params.youtube_id }}col-md-7 portfolio-intro{{ else }}col-md-4 portfolio-intro{{ end }}">
+    <h1>{{ .Title }}</h1>
+    {{ if .Params.youtube_id }}<h2>Video introduction</h2>{{ end }}
+    {{ with .Params.description }}<p class="lead">{{ . | markdownify }}</p>{{ end }}
+
+    {{ if not .Params.youtube_id }}
+    <dl class="dl-horizontal">
+      {{ with .Params.client }}<dt>Client</dt><dd>{{ . }}</dd>{{ end }}
+      {{ with .Params.service }}<dt>Service</dt><dd>{{ . }}</dd>{{ end }}
+    </dl>
+    {{ end }}
+
+    {{ with .Params.website }}
+      {{ if ne . "#" }}
+        <p class="buttons"><a href="{{ . }}" class="btn btn-template-main" target="_blank" rel="noopener">Visit website</a></p>
+      {{ end }}
+    {{ end }}
+  </div>
+</div>

@@ -36,59 +36,39 @@ pluralizelisttitles = false
 [[menu.main]]
     name       = "About"
     identifier = "menu.features"
-    url        = "/img/welcome.png"
+    url        = "/img/welcome2.png"
     weight     = 3
 
 [[menu.main]]
     name       = "Community"
-    identifier = "section.shortcodes"
+    identifier = "section.community"
     url        = ""
     weight     = 1
     parent     = "menu.features"
     post       = 1
 
 [[menu.main]]
-    name       = "Organisation"
-    identifier = "section.headervariations"
-    url        = ""
-    weight     = 2
-    parent     = "menu.features"
-    post       = 2
-
-[[menu.main]]
     name       = "Introduction"
     url        = "/about/community-intro/"
     weight     = 1
-    parent     = "section.shortcodes"
+    parent     = "section.community"
 
 [[menu.main]]
     name       = "History"
     url        = "/about/community-history/"
     weight     = 2
-    parent     = "section.shortcodes"
+    parent     = "section.community"
 
 [[menu.main]]
-    name       = "Background"
-    url        = "/about/organisation-background/"
-    weight     = 1
-    parent     = "section.headervariations"
-
-[[menu.main]]
-    name       = "Status"
-    url        = "test"
-    weight     = 2
-    parent     = "section.headervariations"
-
-[[menu.main]]
-    name       = "vision and Objectives"
-    url        = "/test"
+    name       = "Organisation"
+    url        = "/about/organisation/"
     weight     = 3
-    parent     = "section.headervariations"
+    parent     = "section.community"
 
 [[menu.main]]
     name       = "Destination"
     identifier = "menu.portfolio"
-    url        = "/img/welcome2.png"
+    url        = "/img/welcome1.png"
     weight     = 3
 
 [[menu.main]]
@@ -101,65 +81,45 @@ pluralizelisttitles = false
 
 [[menu.main]]
     name       = "Restaurants"
-    url        = "/blog/"
+    url        = "/restaurant/"
     weight     = 1
     parent     = "section.portfolio"
 
 [[menu.main]]
-    name       = "Accomodation"
-    url        = "/blog/"
+    name       = "Accommodation"
+    url        = "/accommodation/"
     weight     = 2
     parent     = "section.portfolio"
 
 [[menu.main]]
     name       = "Entertainment"
-    url        = "/blog/"
+    url        = "/entertainment/"
     weight     = 3
     parent     = "section.portfolio"
 
 [[menu.main]]
     name       = "Transportation"
-    url        = "/blog/"
+    url        = "/transportation/"
     weight     = 4
     parent     = "section.portfolio"
 
 [[menu.main]]
     name       = "Grocery Shops/Mini Mart"
-    url        = "/blog/"
+    url        = "/shops/"
     weight     = 6
     parent     = "section.portfolio"
 
 [[menu.main]]
     name       = "Barber Shops"
-    url        = "/blog/"
+    url        = "/shops/"
     weight     = 7
     parent     = "section.portfolio"
 
 [[menu.main]]
     name       = "Excursions"
-    url        = "/blog/"
+    url        = "/excursions/"
     weight     = 7
     parent     = "section.portfolio"
-
-[[menu.main]]
-    name       = "Explore"
-    identifier = "section.about"
-    url        = ""
-    weight     = 2
-    parent     = "menu.portfolio"
-    post       = 2
-
-[[menu.main]]
-    name       = "Top Attractions"
-    url        = ""
-    weight     = 1
-    parent     = "section.about"
-
-[[menu.main]]
-    name       = "Itineraries"
-    url        = ""
-    weight     = 2
-    parent     = "section.about"
 
 [[menu.main]]
     name       = "Contact"
@@ -188,11 +148,7 @@ pluralizelisttitles = false
     url        = "/faq/"
     weight     = 6
 
-[[menu.main]]
-    identifier = "contact"
-    name       = "Contact"
-    url        = "/contact/"
-    weight     = 7
+
 
 
 # Top bar social links menu
@@ -205,9 +161,9 @@ pluralizelisttitles = false
 
 [[menu.topbar]]
     weight = 2
-    name = "GitHub"
-    url = "https://github.com/devcows/hugo-universal-theme"
-    pre = "<i class='fab fa-2x fa-github'></i>"
+    name = "Email"
+    url = "mailto:hello@universal.com"
+    pre = "<i class='fas fa-2x fa-envelope'></i>"
 
 [[menu.topbar]]
     weight = 3
@@ -215,23 +171,11 @@ pluralizelisttitles = false
     url = "https://www.facebook.com/babyouthsynergy/"
     pre = "<i class='fab fa-2x fa-facebook'></i>"
 
-[[menu.topbar]]
-    weight = 4
-    name = "X"
-    url = "https://x.com"
-    pre = "<i class='fab fa-2x fa-x-twitter'></i>"
-
-[[menu.topbar]]
-    weight = 5
-    name = "Email"
-    url = "mailto:hello@universal.com"
-    pre = "<i class='fas fa-2x fa-envelope'></i>"
-
 [params]
     viewMorePostLink = "/blog/"
     author = "DevCows"
     defaultKeywords = ["devcows", "hugo", "go"]
-    mainSections = ["blog"]
+    mainSections = ["blog", "restaurant", "accommodation", "entertainment", "transportation", "shops", "excursions"]
     defaultDescription = "Site template made by Devcows using Hugo"
 
     # Social media
@@ -243,10 +187,8 @@ pluralizelisttitles = false
     enableGoogleMaps = true
     googleMapsApiKey = "AIzaSyAv7Sza8NSp9_l_g8G2vlo0H4ydEPn_2jY"
 
-    latitude = "14.004237"
-    longitude = "-60.945293"
-
-
+    latitude = "14.00415"
+    longitude = "-60.94558"
 
     #?Style options: default (light-blue), blue, green, marsala, pink, red, turquoise, violet
     style = "default"
@@ -285,7 +227,7 @@ pluralizelisttitles = false
     enableRecaptchaInContactForm = false
     googleRecaptchaKey = "site_key_for_google_recaptcha"
 
-    about_us = "<p>Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.</p>"
+    about_us = "<p>Nestled in the lush hills of Saint Lucia, Babonneau welcomes you to explore genuine local traditions, community warmth, and unforgettable eco-adventures.</p>"
     copyright = "Copyright (c) 2015 - 2016, YourCompany; all rights reserved."
 
     # Format dates with Go's time formatting
@@ -321,9 +263,9 @@ pluralizelisttitles = false
 
 # Enable and disable widgets for the right sidebar
 [params.widgets]
-    categories = true
+    categories = false
     tags = true
-    search = true
+    search = false
 
 [params.carouselCustomers]
     items = 6
@@ -363,7 +305,7 @@ pluralizelisttitles = false
 [params.recent_posts]
     enable = true
     title = "Lastest new"
-    subtitle = "Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vestibulum tortor quam, feugiat vitae, ultricies eget, tempor sit amet, ante. Donec eu libero sit amet quam egestas semper. Aenean ultricies mi vitae est. Mauris placerat eleifend leo."
+    subtitle = "Discover the newest local businesses, dining spots, and experiences in Babonneau. Stay up to date with our latest community listings and explore everything our vibrant neighborhood has to offer."
     hide_summary = false
 
 [params.footer.recent_posts]
@@ -386,6 +328,6 @@ pluralizelisttitles = false
     enable = true
     icon = "far fa-file-alt"
     title = "Do you want to see more?"
-    subtitle = "We have prepared for you more than 40 different HTML pages, including 5 variations of homepage."
+    subtitle = "Explore local initiatives, community events, and cultural revitalization efforts in Babonneau through the CBR Project."
     link_url = "https://cbrstlucia.com/babonneau/"
     link_text = "Check other homepages"

@@ -3,6 +3,7 @@ date = '2026-10-29T10:54:03-04:00'
 draft = false
 title = 'Community Introduction'
 url = '/about/community-intro/'
+image = "img/saint-lucia-map.png"
 +++
 ## Welcome to Our Community
 

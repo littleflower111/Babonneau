@@ -59,6 +59,31 @@
                                     <img src="{{ .URL }}" class="img-responsive hidden-xs"/>
                                 </div>
                                 {{ end }}
+
+                                {{ $hasCol2 := false }}
+                                {{ range .Children.ByWeight }}
+                                  {{ if eq (printf "%s" .Post) "2" }}
+                                    {{ $hasCol2 = true }}
+                                  {{ end }}
+                                {{ end }}
+
+                                {{ if and (ne .URL "") (not $hasCol2) }}
+                                <div class="col-sm-6">
+                                {{ range .Children.ByWeight }}
+                                    {{ $column := printf "%s" .Post }}
+                                    {{ if eq $column "1" }}
+                                    <h5>{{ .Name }}</h5>
+                                    {{ if .HasChildren }}
+                                    <ul>
+                                    {{ range .Children.ByWeight }}
+                                    <li><a href="{{ .URL }}">{{ .Name }}</a></li>
+                                    {{- end }}
+                                    </ul>
+                                    {{ end }}
+                                    {{ end }}
+                                {{ end }}
+                                </div>
+                                {{ else }}
                                 <div class="col-sm-3">
                                 {{ range .Children.ByWeight }}
                                     {{ $column := printf "%s" .Post }}
@@ -78,7 +103,7 @@
                                 {{ range .Children.ByWeight }}
                                     {{ $column := printf "%s" .Post }}
                                     {{ if eq $column "2" }}
-                                    <h5>{{ .Name }}</code></h5>
+                                    <h5>{{ .Name }}</h5>
                                     {{ if .HasChildren }}
                                     <ul>
                                     {{ range .Children.ByWeight }}
@@ -89,6 +114,7 @@
                                     {{ end }}
                                 {{ end }}
                                 </div>
+                                {{ end }}
                                 {{ if eq .URL "" }}
                                 <div class="col-sm-3">
                                 {{ range .Children }}

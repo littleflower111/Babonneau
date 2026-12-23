@@ -40,8 +40,8 @@
     </div>
 </section>
 <style>
-.testimonial-preview { max-height: 12em; line-height: 1.5; overflow: hidden; }
-.testimonial-preview.is-expanded { max-height: none; }
+.testimonial-preview { max-height: 12em; line-height: 1.5; overflow: hidden; transition: max-height .25s ease; }
+.testimonial-preview.is-expanded { max-height: 1000px; }
 .testimonial-preview p { line-height: 1.5; margin-bottom: 0; }
 .testimonial-expand { display: none; align-items: center; gap: 8px; background: none; border: 0; color: #38a7bb; cursor: pointer; font-size: 12px; font-weight: 600; letter-spacing: .04em; padding: 6px 0; transition: color .2s ease; }
 .testimonial-expand.is-visible { display: inline-flex; }
@@ -64,7 +64,44 @@
     window.addEventListener('load', updateTestimonialControls);
     window.addEventListener('resize', updateTestimonialControls);
     setTimeout(updateTestimonialControls, 300);
+    function collapseTestimonials() {
+        document.querySelectorAll('.testimonials .testimonial-expand[aria-expanded="true"]').forEach(function (expandButton) {
+            var preview = expandButton.parentElement.querySelector('.testimonial-preview');
+            expandButton.setAttribute('aria-expanded', 'false');
+            expandButton.setAttribute('aria-label', 'Read more');
+            expandButton.querySelector('.testimonial-expand-label').textContent = 'Read More';
+            if (preview) preview.classList.remove('is-expanded');
+        });
+    }
+    var replayNavigationClick = false;
     document.addEventListener('click', function (event) {
+        var navigationButton = event.target.closest('.testimonials .owl-buttons .owl-prev, .testimonials .owl-buttons .owl-next');
+        if (!navigationButton || replayNavigationClick) {
+            replayNavigationClick = false;
+            return;
+        }
+        var carousel = window.jQuery('.testimonials').data('owlCarousel');
+        if (carousel) {
+            var atFirstItem = navigationButton.classList.contains('owl-prev') && carousel.currentItem <= 0;
+            var atLastItem = navigationButton.classList.contains('owl-next') && carousel.currentItem >= carousel.maximumItem;
+            if (atFirstItem || atLastItem) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+                return;
+            }
+        }
+        if (!document.querySelector('.testimonials .testimonial-expand[aria-expanded="true"]')) return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        collapseTestimonials();
+        replayNavigationClick = true;
+        navigationButton.click();
+    }, true);
+    document.addEventListener('click', function (event) {
+        if (event.target.closest('.testimonials .owl-buttons .owl-prev, .testimonials .owl-buttons .owl-next')) {
+            collapseTestimonials();
+            return;
+        }
         var expandButton = event.target.closest('.testimonial-expand');
         if (!expandButton) return;
         var preview = expandButton.parentElement.querySelector('.testimonial-preview');

@@ -19,7 +19,7 @@
   overflow: hidden; 
   padding: 30px 20px 30px; 
   margin-top: -40px; 
-  margin-bottom: 10px; 
+  margin-bottom: -4px;
   color: #fff; 
   background: linear-gradient(305deg, #102d3b 0%, #176b70 55%, #77a66a 100%); 
 }
@@ -74,7 +74,7 @@
             <!-- <img src="{{ "img/main-slider1.jpg" | relURL }}" alt="關於我們圖片" style="max-width: 100%; height: auto; border-radius: 8px;"> -->
             <img src="{{ .Params.image | default "img/main-slider1.jpg" | relURL }}"
      alt="{{ .Title }}"
-     style="max-width: 100%; height: auto; border-radius: 8px;">
+     style="max-width: 100%; height: auto; border-radius: 0px;">
         </div>
         <div class="container">
           <article class="about-copy">{{ .Content }}</article>
