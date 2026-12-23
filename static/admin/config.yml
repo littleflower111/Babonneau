@@ -106,6 +106,7 @@ collections:
       - { label: Banner image, name: banner, widget: image }
       - { label: Gallery, name: gallery, widget: list, min: 0, max: 3, default: [], field: { label: Image, name: image, widget: image } }
       - { label: Address, name: address, widget: string }
+      - { label: Address map link, name: address_url, widget: string, required: false, hint: Paste a Google Maps URL }
       - { label: Phone, name: phone, widget: string }
       - { label: Email, name: email, widget: string }
       - { label: Hours, name: hours, widget: string }
@@ -130,6 +131,7 @@ collections:
       - { label: Banner image, name: banner, widget: image }
       - { label: Gallery, name: gallery, widget: list, min: 0, max: 3, default: [], field: { label: Image, name: image, widget: image } }
       - { label: Address, name: address, widget: string }
+      - { label: Address map link, name: address_url, widget: string, required: false, hint: Paste a Google Maps URL }
       - { label: Phone, name: phone, widget: string }
       - { label: Email, name: email, widget: string }
       - { label: Hours, name: hours, widget: string }
@@ -154,6 +156,7 @@ collections:
       - { label: Banner image, name: banner, widget: image }
       - { label: Gallery, name: gallery, widget: list, min: 0, max: 3, default: [], field: { label: Image, name: image, widget: image } }
       - { label: Address, name: address, widget: string }
+      - { label: Address map link, name: address_url, widget: string, required: false, hint: Paste a Google Maps URL }
       - { label: Phone, name: phone, widget: string }
       - { label: Email, name: email, widget: string }
       - { label: Hours, name: hours, widget: string }
@@ -178,6 +181,7 @@ collections:
       - { label: Banner image, name: banner, widget: image }
       - { label: Gallery, name: gallery, widget: list, min: 0, max: 3, default: [], field: { label: Image, name: image, widget: image } }
       - { label: Address, name: address, widget: string }
+      - { label: Address map link, name: address_url, widget: string, required: false, hint: Paste a Google Maps URL }
       - { label: Phone, name: phone, widget: string }
       - { label: Email, name: email, widget: string }
       - { label: Hours, name: hours, widget: string }
@@ -202,6 +206,7 @@ collections:
       - { label: Banner image, name: banner, widget: image }
       - { label: Gallery, name: gallery, widget: list, min: 0, max: 3, default: [], field: { label: Image, name: image, widget: image } }
       - { label: Address, name: address, widget: string }
+      - { label: Address map link, name: address_url, widget: string, required: false, hint: Paste a Google Maps URL }
       - { label: Phone, name: phone, widget: string }
       - { label: Email, name: email, widget: string }
       - { label: Hours, name: hours, widget: string }
@@ -226,6 +231,7 @@ collections:
       - { label: Banner image, name: banner, widget: image }
       - { label: Gallery, name: gallery, widget: list, min: 0, max: 3, default: [], field: { label: Image, name: image, widget: image } }
       - { label: Address, name: address, widget: string }
+      - { label: Address map link, name: address_url, widget: string, required: false, hint: Paste a Google Maps URL }
       - { label: Phone, name: phone, widget: string }
       - { label: Email, name: email, widget: string }
       - { label: Hours, name: hours, widget: string }
